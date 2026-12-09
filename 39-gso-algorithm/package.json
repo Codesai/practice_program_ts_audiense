@@ -1,0 +1,35 @@
+{
+  "name": "gso",
+  "version": "0.0.1",
+  "description": "Glowworm Swarm Optimization",
+  "main": "build/index.js",
+  "keywords": [],
+  "devDependencies": {
+    "@babel/core": "^7.18.10",
+    "@babel/preset-env": "^7.18.10",
+    "@babel/preset-typescript": "^7.18.6",
+    "@stryker-mutator/core": "9.6.1",
+    "@stryker-mutator/typescript-checker": "9.6.1",
+    "@types/jest": "^30.0.0",
+    "@types/jest-when": "^3.5.5",
+    "@types/node": "^22.20.7",
+    "archunit": "2.1.31",
+    "babel-jest": "^30.5.0",
+    "jest": "^30.5.0",
+    "jest-when": "^3.7.0",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "compile": "tsc --project tsconfig.json",
+    "typecheck:test": "tsc --project tsconfig.test.json --noEmit",
+    "test": "npm run typecheck:test && jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "npm run typecheck:test && jest --coverage",
+    "test:mutants": "npm run typecheck:test && stryker run"
+  },
+  "dependencies": {
+    "random-js": "^2.1.0"
+  }
+}
