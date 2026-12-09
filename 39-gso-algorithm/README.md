@@ -185,72 +185,25 @@ A glowworm only considers neighbours that are:
 1. Within its sensing radius.
 2. Brighter (higher luciferin) than itself.
 
-```text
-                  Sensing radius
-               . . . . . . . .
-            .                     .
-          .          B              .
-         .           ●               .
-        .                            .
-       .                             .
-       .        A                    .
-       .        ● ---------> ● C     .
-       .                             .
-        .            ○ D            .
-         .                         .
-          .                       .
-            .                   .
-               . . . . . . . .
+![Glowworm A's sensing radius, with B and C inside as eligible neighbours, D inside as an ineligible neighbour, and E outside. An arrow points from A towards C.](docs/neighbourhood-selection.svg)
 
-                          ● E
-
-
-A: Current glowworm
-B: Eligible neighbour (higher luciferin)
-C: Eligible neighbour (higher luciferin)
-D: Ineligible neighbour (lower luciferin)
-E: Ineligible neighbour (outside sensing radius)
+- **A:** Current glowworm.
+- **B:** Eligible neighbour (higher luciferin).
+- **C:** Eligible neighbour (higher luciferin).
+- **D:** Ineligible neighbour (lower luciferin).
+- **E:** Ineligible neighbour (outside sensing radius).
 
 The arrow illustrates movement towards selected neighbour C.
-```
 
 ### 4.2. Convergence Towards Multiple Maxima
 
 Initially, glowworms are distributed randomly throughout the search space.
 
-As optimisation progresses, they form groups around different local maxima.
+As optimisation progresses, they may form groups around different local maxima. The diagram illustrates one possible outcome.
 
-```text
-INITIAL POPULATION
+![Glowworms scattered initially, then concentrated in three groups after optimisation.](docs/convergence-multiple-maxima.svg)
 
-       ●        ●      ●
-   ●       ●
-        ●        ●       ●
- ●          ●        ●
-      ●         ●
-   ●       ●          ●
-
-
-AFTER OPTIMISATION
-
-        ●●●
-       ●●●●●
-        ●●●
-
-
-                         ●●●
-                        ●●●●
-                         ●●
-
-
-             ●●●
-            ●●●●
-             ●●●
-
-Each group represents glowworms
-concentrated around a different
-local maximum.
-```
+Each group represents glowworms concentrated around a different local maximum.
 
 ---
 
@@ -283,15 +236,13 @@ $$
 
 Repeat Steps 1–5 for $T$ generations.
 
-The final population should form groups around different local maxima of the objective function.
-
-The algorithm does not guarantee that every local maximum will be discovered.
+The algorithm aims to form groups around different local maxima of the objective function, but it does not guarantee that it will find every maximum or form groups near them. Results depend on the seed, parameters, objective function and number of generations; fixed-length steps can also overshoot or oscillate.
 
 ---
 
-## 7. Student Tasks
+## 7. Tasks
 
-1. **Analysis:** Analyse the GSO algorithm and divide it in independent tasks that could be addressed by independent teams. How would you approach the implementation of the algorithm? Which interfaces would you design?
+1. **Analysis:** Analyse the GSO algorithm and break it down into tasks that separate teams could work on independently. How would you approach implementing the algorithm? What interfaces would you design?
 
 2. **Implementation:** Implement the GSO algorithm. Use the [GSO benchmark functions](docs/gso-benchmark-functions.md) to test your implementation and compare the resulting glowworm clusters with the functions' maxima. See [random numbers with Mersenne Twister](docs/mersenne-twister.md) for reproducible random generation.
 
@@ -302,15 +253,19 @@ The algorithm does not guarantee that every local maximum will be discovered.
    - Intermediate generations.
    - Final generation.
 
+   [Plotly.js](docs/plotly-visualisation.md) is an optional tool for interactive visualisation.
+
 5. **Parameter analysis:** Investigate how the following parameters affect convergence:
    - Movement step size $s$.
    - Target number of neighbours $n_t$.
+
+   Compare several seeded runs for each parameter setting, keeping the other settings fixed. Record the seeds so you can reproduce your results.
 
 ---
 
 ## Expected Outcome
 
-The glowworms should form distinct groups around several local maxima rather than all converging towards a single solution.
+The algorithm aims to form distinct groups around several local maxima rather than having all glowworms converge towards a single solution. A particular run may not achieve this outcome.
 
 The key mechanisms responsible for this behaviour are:
 

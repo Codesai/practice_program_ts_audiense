@@ -12,6 +12,8 @@ $$
 
 where $D\subseteq\mathbb{R}^2$ is the benchmark region used to compare results. The reference implementation uses its configured range only to initialise positions; it does not clip or reflect movement at the boundary, so glowworms can leave that range. The bounded objectives below therefore describe comparison regions, not constraints enforced by the implementation.
 
+The contour plots can be regenerated with `python3 docs/generate-benchmark-plots.py` using NumPy and Matplotlib.
+
 ---
 
 ## 1. Function J1 — Peaks Function
@@ -46,6 +48,8 @@ $$
 (x,y)\in[-3,3]^2
 }
 $$
+
+![Contour plot of J1 over the benchmark region, showing asymmetric peaks and valleys.](benchmark-j1-peaks.svg)
 
 ### Optimisation Objective
 
@@ -92,6 +96,8 @@ $$
 $$
 
 This is a suggested benchmark domain, not a domain fixed by the Clojure implementation.
+
+![Contour plot of J2 over the benchmark region, showing a regular pattern of extrema.](benchmark-j2-rastrigin.svg)
 
 ### Optimisation Objective
 
@@ -164,6 +170,10 @@ $$
 
 This is a suggested domain, not a domain fixed by the implementation.
 
+![Contour plot of J3 over the benchmark region, showing concentric oscillations.](benchmark-j3-radial.svg)
+
+The plot samples a finite grid, so the very closely spaced oscillations near the origin are not fully resolved.
+
 ### Optimisation Objective
 
 $$
@@ -212,7 +222,7 @@ The Clojure repository includes an example configuration using the J1 function.
 
 ---
 
-## 6. Student Tasks
+## 6. Tasks
 
 For each benchmark function:
 
@@ -239,12 +249,12 @@ For each benchmark function:
 
 ## 7. Expected Results
 
-The final glowworm population should form groups around different local maxima.
+The algorithm aims to form groups around different local maxima, but a particular run may not achieve this outcome. Results depend on the seed, parameters, objective function and number of generations; fixed-length steps can also overshoot or oscillate.
 
-The expected spatial distribution depends on the objective function:
+Possible spatial distributions depend on the objective function:
 
 - **J1:** Groups around isolated peaks of different heights.
-- **J2:** Groups around multiple extrema distributed across the search domain.
+- **J2:** Groups around multiple local maxima distributed across the search domain.
 - **J3:** Groups distributed around concentric regions of high objective-function values.
 
 The objective is to evaluate the ability of GSO to discover **multiple local optima simultaneously**, rather than forcing the entire population to converge towards a single solution.
