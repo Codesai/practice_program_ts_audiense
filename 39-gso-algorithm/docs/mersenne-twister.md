@@ -15,7 +15,7 @@ const random = new Random(MersenneTwister19937.seed(324324));
 const coordinate = random.real(-3, 3, false); // [-3, 3)
 ```
 
-The lower bound is included and the upper bound is excluded. Reuse the generator for subsequent draws and pass it into the algorithm so tests can control the seed. The same seed and sequence of random calls reproduce a run; changing the call order or simulation inputs can change the results. Matching the Clojure implementation's output is not guaranteed, even with the same seed.
+The lower bound is included and the upper bound is excluded. Reuse the generator for subsequent draws and pass it into the algorithm so tests can control the seed. The same seed and sequence of random calls reproduce a run; changing the call order or simulation inputs can change the results.
 
 ## References
 

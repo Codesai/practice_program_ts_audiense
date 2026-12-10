@@ -1,6 +1,6 @@
 # Benchmark Functions for Glowworm Swarm Optimisation (GSO)
 
-The reference implementation of Glowworm Swarm Optimisation (GSO) includes three two-dimensional objective functions, denoted by $J_1$, $J_2$, and $J_3$.
+The following are three two-dimensional objective functions, denoted by $J_1$, $J_2$, and $J_3$.
 
 These functions can be used to evaluate the ability of GSO to identify multiple local maxima.
 
@@ -10,7 +10,7 @@ $$
 \max_{(x,y)\in D} J(x,y)
 $$
 
-where $D\subseteq\mathbb{R}^2$ is the benchmark region used to compare results. The reference implementation uses its configured range only to initialise positions; it does not clip or reflect movement at the boundary, so glowworms can leave that range. The bounded objectives below therefore describe comparison regions, not constraints enforced by the implementation.
+where $D\subseteq\mathbb{R}^2$ is the benchmark region used to compare results. The initialisation range does not constrain movement: glowworms can leave it because movement is not clipped or reflected. The bounded objectives below therefore describe comparison regions, not constraints on movement.
 
 The contour plots can be regenerated with `python3 docs/generate-benchmark-plots.py` using NumPy and Matplotlib.
 
@@ -59,8 +59,6 @@ $$
 }
 $$
 
-This is the function selected in the repository's example simulation.
-
 ---
 
 ## 2. Function J2 — Rastrigin Function
@@ -95,7 +93,7 @@ $$
 }
 $$
 
-This is a suggested benchmark domain, not a domain fixed by the Clojure implementation.
+This is a suggested benchmark domain.
 
 ![Contour plot of J2 over the benchmark region, showing a regular pattern of extrema.](benchmark-j2-rastrigin.svg)
 
@@ -168,7 +166,7 @@ $$
 }
 $$
 
-This is a suggested domain, not a domain fixed by the implementation.
+This is a suggested domain.
 
 ![Contour plot of J3 over the benchmark region, showing concentric oscillations.](benchmark-j3-radial.svg)
 
@@ -199,9 +197,9 @@ Unlike J1, whose peaks occur at isolated locations, J3 contains concentric rings
 
 ---
 
-## 5. Reference Simulation Configuration
+## 5. Example Simulation Configuration
 
-The Clojure repository includes an example configuration using the J1 function.
+The following example configuration uses the J1 function.
 
 | Parameter | Value |
 |---|---:|

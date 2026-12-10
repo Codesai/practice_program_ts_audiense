@@ -190,7 +190,7 @@ Each group represents glowworms concentrated around a different local maximum.
 
 ## 5. Reference Parameters
 
-The reference implementation uses the following configuration:
+The following is an example configuration:
 
 | Parameter | Symbol | Value |
 |---|---|---:|
