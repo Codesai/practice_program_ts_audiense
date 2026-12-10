@@ -63,7 +63,7 @@ $$
 \mathcal{N}_i(t)=
 \left\lbrace
 j\ne i:
-\lVert\mathbf{x}_j(t)-\mathbf{x}_i(t)\rVert<r_i(t),
+\lVert\mathbf{x}_j(t)-\mathbf{x}_i(t)\rVert \lt r_i(t),
 \quad
 l_j(t+1)>l_i(t+1)
 \right\rbrace
