@@ -58,17 +58,17 @@ Luciferin depends on both its previous level and the current objective-function 
 
 Each glowworm identifies nearby individuals with higher updated luciferin levels:
 
-```math
+$$
 \boxed{
 \mathcal{N}_i(t)=
-\left\{
+\left\lbrace
 j\ne i:
-\|\mathbf{x}_j(t)-\mathbf{x}_i(t)\|<r_i(t),
+\lVert\mathbf{x}_j(t)-\mathbf{x}_i(t)\rVert<r_i(t),
 \quad
 l_j(t+1)>l_i(t+1)
-\right\}
+\right\rbrace
 }
-```
+$$
 
 A glowworm $j$ is an eligible neighbour if:
 
