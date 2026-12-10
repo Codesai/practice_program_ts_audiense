@@ -151,28 +151,9 @@ Thus:
 
 ## 3. Algorithm Flowchart
 
-```mermaid
-flowchart TD
-    A([Start]) --> B["Initialise N glowworms"]
-    B --> C["Update luciferin for all glowworms"]
-    C --> D["Find neighbours with higher luciferin"]
-    D --> E{"Eligible neighbours?"}
+<a href="docs/algorithm-flowchart.svg"><img src="docs/algorithm-flowchart.svg" width="100%" alt="Flowchart of GSO initialisation, luciferin updates, neighbour selection, movement, radius adaptation and generation repetition."></a>
 
-    E -->|Yes| F["Select neighbour probabilistically"]
-    F --> G["Move towards selected neighbour"]
-
-    E -->|No| H["Keep current position"]
-
-    G --> I["Update sensing radius"]
-    H --> I
-
-    I --> J{"T generations completed?"}
-
-    J -->|No| C
-    J -->|Yes| K["Output final swarm"]
-
-    K --> L([End])
-```
+Open the diagram to view it at full size. The [Mermaid source](docs/algorithm-flowchart.mmd) can be used to regenerate it.
 
 ---
 

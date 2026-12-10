@@ -1,0 +1,20 @@
+flowchart LR
+    A([Start]) --> B["Initialise N glowworms"]
+    B --> C["Update luciferin for all glowworms"]
+    C --> D["Find neighbours with higher luciferin"]
+    D --> E{"Eligible neighbours?"}
+
+    E -->|Yes| F["Select neighbour probabilistically"]
+    F --> G["Move towards selected neighbour"]
+
+    E -->|No| H["Keep current position"]
+
+    G --> I["Update sensing radius"]
+    H --> I
+
+    I --> J{"T generations completed?"}
+
+    J -->|No| C
+    J -->|Yes| K["Output final swarm"]
+
+    K --> L([End])
